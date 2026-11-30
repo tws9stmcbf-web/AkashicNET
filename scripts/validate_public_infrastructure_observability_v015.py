@@ -74,37 +74,80 @@ REDIRECTS = {301, 302, 303, 307, 308}
 
 
 class Page(HTMLParser):
+    INERT_TAGS = {"noscript", "script", "style", "svg", "template"}
+
     def __init__(self):
         super().__init__()
+        self.in_head = False
         self.in_title = False
         self.title = []
+        self.head_title = []
         self.in_heading = False
         self.headings = []
+        self.main_depth = 0
+        self.sections = []
+        self.home_heading = None
+        self.has_home_heading = False
+        self.inert_tags = []
         self.canonicals = []
         self.robots = []
 
     def handle_starttag(self, tag, attrs):
+        if tag in self.INERT_TAGS:
+            self.inert_tags.append(tag)
+        if self.inert_tags:
+            return
         values = dict(attrs)
-        if tag == "title":
+        if tag == "head":
+            self.in_head = True
+        elif tag == "title":
             self.in_title = True
-        if tag == "h1":
+        elif tag == "main":
+            self.main_depth += 1
+        elif tag == "section":
+            # The reviewed repository version identifies its home hero with these attributes.
+            classes = (values.get("class") or "").split()
+            self.sections.append(self.main_depth > 0 and values.get("id") == "top" and "portal-hero" in classes)
+        elif tag == "h1":
             self.in_heading = True
+            # Production identifies the heading directly. Both layouts allow new headline text.
+            if self.main_depth and (values.get("id") == "home-identity" or any(self.sections)):
+                self.home_heading = []
         if tag == "meta" and (values.get("name") or "").casefold() in ("robots", "googlebot"):
             self.robots.append(values.get("content") or "")
         if tag == "link" and "canonical" in (values.get("rel") or "").lower().split():
             self.canonicals.append(values.get("href"))
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if self.inert_tags:
+            if tag == self.inert_tags[-1]:
+                self.inert_tags.pop()
+            return
+        if tag == "head":
+            self.in_head = False
+        elif tag == "title":
             self.in_title = False
-        if tag == "h1":
+        elif tag == "main" and self.main_depth:
+            self.main_depth -= 1
+        elif tag == "section" and self.sections:
+            self.sections.pop()
+        elif tag == "h1":
             self.in_heading = False
+            if self.home_heading is not None:
+                self.has_home_heading |= bool("".join(self.home_heading).strip())
+                self.home_heading = None
 
     def handle_data(self, data):
+        if self.inert_tags:
+            return
         if self.in_title:
             self.title.append(data)
+            if self.in_head:
+                self.head_title.append(data)
         if self.in_heading:
             self.headings.append(data)
+        if self.home_heading is not None:
+            self.home_heading.append(data)
 
 
 def private_path(path):
@@ -201,9 +244,13 @@ def check_content(kind, url, content_type, body, contract, robots_header=""):
         page.feed(body.decode("utf-8"))
         page.close()
         path = urlsplit(url).path
-        marker = ARTICLE_TITLES.get(path, "akashicnet")
-        if marker not in "".join(page.title).casefold() or marker not in " ".join(page.headings).casefold():
-            raise ValueError("title or heading does not identify the expected page")
+        if path == "/":
+            if not re.search(r"\bakashicnet\b", "".join(page.head_title), re.I) or not page.has_home_heading:
+                raise ValueError("title or main heading markup does not identify the homepage")
+        else:
+            marker = ARTICLE_TITLES.get(path, "akashicnet")
+            if marker not in "".join(page.title).casefold() or marker not in " ".join(page.headings).casefold():
+                raise ValueError("title or heading does not identify the expected page")
         if any(re.search(r"\b(?:noindex|none)\b", directive, re.I)
                for directive in [*page.robots, robots_header]):
             raise ValueError("public page has an indexing exclusion")
@@ -366,3 +413,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

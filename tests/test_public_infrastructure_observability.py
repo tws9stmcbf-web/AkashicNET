@@ -2,6 +2,7 @@ import io
 import json
 import unittest
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from scripts import validate_public_infrastructure_observability_v015 as monitor
@@ -9,6 +10,7 @@ from scripts import validate_public_infrastructure_observability_v015 as monitor
 
 CONTRACT = monitor.load_contract()
 ORIGIN = CONTRACT["site"]["canonical_origin"]
+HOME_FIXTURES = Path(__file__).with_name("fixtures") / "public-homepage"
 WILDCARD = """User-agent: *
 Allow: /
 Disallow: /sandbox
@@ -26,6 +28,10 @@ def page(path, title):
     return monitor.Hop(200, {"content-type": "text/html"}, html.encode())
 
 
+def homepage(version="production"):
+    return monitor.Hop(200, {"content-type": "text/html"}, (HOME_FIXTURES / f"{version}.html").read_bytes())
+
+
 def normal(url, remaining):
     source = monitor.urlsplit(url)
     if source.scheme == "http":
@@ -36,6 +42,8 @@ def normal(url, remaining):
         return monitor.Hop(200, {"content-type": "text/plain"}, WILDCARD.encode())
     if source.path == "/sitemap.xml":
         return monitor.Hop(200, {"content-type": "application/xml"}, XML)
+    if source.path == "/":
+        return homepage()
     return page(source.path, monitor.ARTICLE_TITLES.get(source.path, "AkashicNET"))
 
 
@@ -102,11 +110,91 @@ class InfrastructureTests(unittest.TestCase):
 
     def test_same_deadline_across_redirects(self):
         ticks = iter((0, 0, 8, 8, 16, 16))
-        get = Mock(side_effect=[monitor.Hop(302, {"location": ORIGIN + "/"}, b""),
-                                page("/", "AkashicNET")])
+        get = Mock(side_effect=[monitor.Hop(302, {"location": ORIGIN + "/"}, b""), homepage()])
         record = monitor.probe_attempt("http", "http://akashicnet.org/", CONTRACT, get, lambda: next(ticks))
         self.assertEqual([call.args[1] for call in get.call_args_list], [15, 7])
         self.assertEqual(record["outcome"], "timeout")
+
+    def test_homepage_accepts_reviewed_and_production_markup(self):
+        for version in ("reviewed", "production"):
+            with self.subTest(version=version):
+                result = self.attempt("canonical", ORIGIN + "/", homepage(version))
+                self.assertEqual(result["outcome"], "pass", result)
+                result = self.attempt("alternate", "https://www.akashicnet.org/",
+                                      monitor.Hop(308, {"location": ORIGIN + "/"}, b""), homepage(version))
+                self.assertEqual(result["outcome"], "pass", result)
+
+    def test_homepage_accepts_editorial_heading_changes(self):
+        cases = {
+            "reviewed": (b"<h1><span>Portal to</span><br /><em>Infinity.</em></h1>", b"<h1>"),
+            "production": (b'<h1 id="home-identity">AkashicNET</h1>', b'<h1 id="home-identity">'),
+        }
+        for version, (heading, start_tag) in cases.items():
+            with self.subTest(version=version):
+                response = homepage(version)
+                self.assertIn(heading, response.body)
+                response.body = response.body.replace(heading, start_tag + b"<span>A New Headline</span></h1>")
+                result = self.attempt("canonical", ORIGIN + "/", response)
+                self.assertEqual(result["outcome"], "pass", result)
+
+    def test_homepage_rejects_unexpected_html_with_status_200(self):
+        body = homepage().body
+        real_heading = b'<h1 id="home-identity">AkashicNET</h1>'
+        cases = {
+            "plain branded heading": body.replace(real_heading, b"<h1>AkashicNET</h1>"),
+            "branded soft 404": body.replace(real_heading, b"<h1>Page not found</h1>"),
+            "marked heading outside main": body.replace(real_heading, b"").replace(b"</main>", b"</main>" + real_heading),
+            "empty marked heading": body.replace(real_heading, b'<h1 id="home-identity">&nbsp;</h1><h1>Elsewhere</h1>'),
+            "marker inside template": body.replace(real_heading, b"<template>" + real_heading + b"</template>"),
+            "marker inside comment": body.replace(real_heading, b"<!-- " + real_heading + b" -->"),
+            "script text as heading": body.replace(real_heading, b'<h1 id="home-identity"><script>text</script></h1>'),
+            "wrong title": body.replace(b"<title>AkashicNET |", b"<title>Access denied |"),
+            "brand only in inline SVG title": body.replace(b"<title>AkashicNET |", b"<title>Access denied |").replace(
+                b"</main>", b"<svg><title>AkashicNET</title></svg></main>"),
+        }
+        for case, html in cases.items():
+            with self.subTest(case=case):
+                response = homepage()
+                response.body = html
+                result = self.attempt("canonical", ORIGIN + "/", response)
+                self.assertEqual(result["outcome"], "content_or_redirect_error", result)
+                self.assertIn("does not identify the homepage", result["error"])
+
+    def test_homepage_identity_does_not_override_canonical_or_indexing(self):
+        canonical = b'<link rel="canonical" href="https://akashicnet.org/"/>'
+        for replacement in (b"", canonical * 2, canonical.replace(b'.org/', b'.org/other'),
+                            canonical.replace(b"akashicnet.org", b"www.akashicnet.org")):
+            with self.subTest(canonical=replacement):
+                response = homepage()
+                response.body = response.body.replace(canonical, replacement)
+                result = self.attempt("canonical", ORIGIN + "/", response)
+                self.assertEqual(result["outcome"], "content_or_redirect_error", result)
+                self.assertIn("unexpected page canonical", result["error"])
+        for directive in (b'<meta name="googlebot" content="noindex">', b"googlebot: none"):
+            with self.subTest(directive=directive):
+                response = homepage()
+                if directive.startswith(b"<meta"):
+                    response.body = response.body.replace(b"</head>", directive + b"</head>")
+                else:
+                    response.headers["x-robots-tag"] = directive.decode()
+                result = self.attempt("canonical", ORIGIN + "/", response)
+                self.assertEqual(result["outcome"], "content_or_redirect_error", result)
+                self.assertIn("indexing exclusion", result["error"])
+
+    def test_homepage_identity_does_not_override_http_mime_or_redirect(self):
+        response = homepage()
+        response.status = 503
+        result = self.attempt("canonical", ORIGIN + "/", response)
+        self.assertEqual(result["outcome"], "http_error", result)
+        self.assertEqual(result["hops"][0]["status"], 503)
+        response = homepage()
+        response.headers["content-type"] = "text/plain"
+        result = self.attempt("canonical", ORIGIN + "/", response)
+        self.assertEqual(result["outcome"], "content_or_redirect_error", result)
+        self.assertIn("expected HTML page", result["error"])
+        result = self.attempt("alternate", "https://www.akashicnet.org/", homepage())
+        self.assertEqual(result["outcome"], "content_or_redirect_error", result)
+        self.assertIn("did not converge", result["error"])
 
     def test_wrong_content_is_a_failed_check_even_with_200(self):
         for kind, path, mime in (("robots", "/robots.txt", "text/plain"), ("sitemap", "/sitemap.xml", "application/xml")):
@@ -114,7 +202,7 @@ class InfrastructureTests(unittest.TestCase):
                 with self.subTest(kind=kind, content_type=content_type):
                     response = monitor.Hop(200, {"content-type": content_type}, b"<html>oops</html>")
                     self.assertEqual(self.attempt(kind, ORIGIN + path, response)["outcome"], "content_or_redirect_error")
-        response = page("/", "AkashicNET")
+        response = homepage()
         self.assertEqual(self.attempt("article", ORIGIN + "/homesense887", response)["outcome"], "content_or_redirect_error")
 
     def test_article_requires_heading_and_indexable_response(self):
@@ -168,3 +256,4 @@ class InfrastructureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

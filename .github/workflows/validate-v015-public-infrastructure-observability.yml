@@ -7,6 +7,7 @@ on:
       - 'references/community/public-status-v0.14.json'
       - 'scripts/validate_public_infrastructure_observability_v015.py'
       - 'tests/test_public_infrastructure_observability.py'
+      - 'tests/fixtures/public-homepage/*.html'
       - '.github/workflows/validate-v015-public-infrastructure-observability.yml'
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - 'references/community/public-status-v0.14.json'
       - 'scripts/validate_public_infrastructure_observability_v015.py'
       - 'tests/test_public_infrastructure_observability.py'
+      - 'tests/fixtures/public-homepage/*.html'
       - '.github/workflows/validate-v015-public-infrastructure-observability.yml'
   workflow_dispatch:
     inputs:
@@ -47,3 +49,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/validate_public_infrastructure_observability_v015.py --live
+
