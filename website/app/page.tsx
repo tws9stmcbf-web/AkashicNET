@@ -2,6 +2,7 @@
 import { akashicOmniRelease } from "../lib/akashicomni-release";
 import PsyNationRadio from "./PsyNationRadio";
 import { NewsTicker } from "./NewsTicker";
+import AkashicTestBanner from "./akashictest/banner";
 
 const principles = [
   { number: "01", title: "Evidence before certainty", text: "Claims remain traceable to sources, context and uncertainty. Similar words alone never become proof." },
@@ -185,6 +186,8 @@ export default function Home() {
       </section>
 
       <NewsTicker />
+
+      <AkashicTestBanner />
 
       <section className="latest-highlights" id="latest-highlights" aria-labelledby="latest-highlights-title">
         <div className="latest-highlights-heading">

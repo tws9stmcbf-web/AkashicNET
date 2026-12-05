@@ -1,0 +1,100 @@
+.banner {
+  width: min(100% - 2rem, 76rem);
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  border: 1px solid #477469;
+  border-radius: 1.25rem;
+  background: #102b27;
+  color: #f5f2e7;
+}
+
+.bannerLead, .bannerLink { padding: clamp(1.25rem, 3vw, 2.5rem); }
+
+.bannerLead {
+  background: radial-gradient(ellipse at 75% 0%, #27473e, transparent 70%);
+  border-radius: 1.25rem 0 0 1.25rem;
+}
+
+.bannerLead h2 {
+  margin: .45rem 0;
+  color: #fff9eb;
+  font-size: clamp(1.65rem, 4vw, 3.1rem);
+  line-height: 1.1;
+}
+
+.bannerLead a, .hub a { color: #b7e9d8; text-underline-offset: .2em; }
+
+.bannerLink {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: .45rem;
+  overflow: hidden;
+  border-left: 1px solid #658e81;
+  border-radius: 0 1.25rem 1.25rem 0;
+  background: #183e36;
+  color: #fff9eb;
+  text-decoration: none;
+}
+
+.bannerLink strong { font-size: clamp(1.25rem, 3vw, 2.4rem); line-height: 1.1; }
+.bannerLink:hover { background-color: #235449; }
+.bannerLink:hover > span:last-child { text-decoration: underline; text-underline-offset: .2em; }
+.banner a:focus-visible, .hub a:focus-visible, .hub summary:focus-visible { outline: 2px solid #ffd2a8; outline-offset: 4px; }
+
+.eyebrow {
+  margin: 0;
+  color: #b7e9d8;
+  font: 600 .77rem/1.5 monospace;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.calibration {
+  position: absolute;
+  right: -2.75rem;
+  bottom: -3rem;
+  width: 10rem;
+  aspect-ratio: 1;
+  pointer-events: none;
+  border: 1px solid #83b9a480;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.15rem #285147, inset 0 0 0 1.22rem #83b9a460;
+}
+
+.hub { max-width: 76rem; margin-inline: auto; padding: clamp(1.25rem, 5vw, 4rem); color: #f5f2e7; }
+.hubHeader { max-width: 46rem; margin-bottom: 2rem; }
+.hubHeader h1 { margin: .35rem 0; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.04; }
+.recordGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; align-items: start; }
+
+.record {
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid #567b6e;
+  border-radius: .95rem;
+  background: #142f2b;
+  line-height: 1.6;
+}
+
+.record h2 { margin: .4rem 0; font-size: 1.45rem; line-height: 1.25; }
+.record summary { cursor: pointer; color: #b7e9d8; font-weight: 650; }
+.status { color: #efd1ae; font-size: .9rem; }
+.record dt { font-weight: 700; }
+.record dd { margin: 0 0 .65rem; }
+.description { margin: .4rem 0 1rem; }
+
+@media (max-width: 42rem) {
+  .banner { grid-template-columns: minmax(0, 1fr); }
+  .bannerLead { border-radius: 1.25rem 1.25rem 0 0; }
+  .bannerLink { border-left: 0; border-top: 1px solid #658e81; border-radius: 0 0 1.25rem 1.25rem; }
+}
+
+.recordLabel { display: flex; align-items: center; gap: .75rem; }
+.sigil {
+  width: 3rem;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: #041a14 url("/images/akashictest-sigils.webp") no-repeat;
+  background-size: 300% 300%;
+}
