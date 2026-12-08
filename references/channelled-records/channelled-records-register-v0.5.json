@@ -72,7 +72,15 @@
       "rights": "PUBLIC-DOMAIN EDITION",
       "topics": "Spirit identity · ethics · survival · religious interpretation",
       "href": "https://babel.hathitrust.org/cgi/ssd?id=uc1.a0001080951&seq=1",
-      "text": "A historical Spiritualist corpus suitable for text-level study when the exact public-domain edition and scan provenance are retained."
+      "text": "A historical Spiritualist corpus suitable for text-level study when the exact public-domain edition and scan provenance are retained.",
+      "edition": "Memorial edition · London: London Spiritualist Alliance, 1898",
+      "reference_code": "HathiTrust volume uc1.a0001080951 · catalogue record 007668245 · OCLC 1862911",
+      "related_locators": [
+        {
+          "title": "HathiTrust catalogue record",
+          "href": "https://catalog.hathitrust.org/Record/007668245"
+        }
+      ]
     },
     {
       "title": "The Mahatma Letters",
@@ -395,12 +403,30 @@
       "id": "CR-007",
       "title": "Spirit Teachings",
       "custodian": "HathiTrust scan",
-      "date": "1883 edition",
+      "date": "1898 Memorial edition",
       "medium": "Published automatic-writing account",
       "themes": "Survival · spirit identity · ethics · religious interpretation",
       "rights": "Digitised historical edition · edition check",
       "status": "Historical primary text; authorship claims unresolved",
-      "href": "https://babel.hathitrust.org/cgi/ssd?id=uc1.a0001080951&seq=1"
+      "href": "https://babel.hathitrust.org/cgi/ssd?id=uc1.a0001080951&seq=1",
+      "edition": "Memorial edition · London: London Spiritualist Alliance, 1898",
+      "reference_code": "HathiTrust volume uc1.a0001080951 · catalogue record 007668245 · OCLC 1862911",
+      "locator_note": "HathiTrust’s Bibliographic API matches this exact volume ID to MARC 250 (Memorial edition), MARC 260 (1898 imprint) and the volume-specific MARC 974 entry. Contributed by the University of California and digitised by Google.",
+      "access_note": "HathiTrust lists this volume as public domain (pd) and Full view in its US access metadata. HathiTrust’s policy permits reading without signing in and single-page downloads for Google-digitised Full View volumes. Full-volume download through HathiTrust requires eligible member-library sign-in. Direct automated retrieval of the original viewer URL encountered a security challenge.",
+      "related_locators": [
+        {
+          "title": "HathiTrust catalogue record",
+          "href": "https://catalog.hathitrust.org/Record/007668245"
+        },
+        {
+          "title": "HathiTrust volume-specific bibliographic metadata",
+          "href": "https://catalog.hathitrust.org/api/volumes/full/htid/uc1.a0001080951.json"
+        },
+        {
+          "title": "HathiTrust reading and download conditions",
+          "href": "https://hathitrust.atlassian.net/wiki/spaces/GS/pages/2387247137/What+You+Can+Download+from+the+Collection"
+        }
+      ]
     },
     {
       "id": "CR-008",
@@ -702,11 +728,6 @@
   "locator_audit": {
     "checked_at": "2026-12-08",
     "scope": "CR-002 to CR-026",
-    "pending": [
-      {
-        "id": "CR-007",
-        "note": "Verify the edition and view permissions against the registered HathiTrust item. The separately inspected 1883 scan does not identify this item."
-      }
-    ]
+    "pending": []
   }
 }
