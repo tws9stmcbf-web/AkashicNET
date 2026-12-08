@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "register_version": "0.5.0",
+  "register_version": "0.5.1",
   "title": "AkashicNET Channelled Records Discovery Register",
   "retrieved_at": "2026-09-14",
   "site_source_commit": "55d30c050f2f2c9b3989f790f0e02b86ca151aec",
@@ -44,7 +44,17 @@
       "rights": "METADATA-ONLY",
       "topics": "Seth research · witnesses · community history · interpretation",
       "href": "https://archives.yale.edu/repositories/12/resources/11952",
-      "text": "Companion collections can reveal how claims circulated and were interpreted without being treated as independent confirmation of Seth."
+      "text": "Companion collections can reveal how claims circulated and were interpreted without being treated as independent confirmation of Seth.",
+      "related_locators": [
+        {
+          "title": "Mary Dillman Papers finding aid PDF",
+          "href": "https://ead-pdfs-new.library.yale.edu/11952.pdf"
+        },
+        {
+          "title": "Susan M. Watkins Papers (MS 2120) finding aid PDF",
+          "href": "https://ead-pdfs.library.yale.edu/11951.pdf"
+        }
+      ]
     },
     {
       "title": "L/L Research Channeling Archive",
@@ -62,7 +72,15 @@
       "rights": "PUBLIC-DOMAIN EDITION",
       "topics": "Spirit identity · ethics · survival · religious interpretation",
       "href": "https://babel.hathitrust.org/cgi/ssd?id=uc1.a0001080951&seq=1",
-      "text": "A historical Spiritualist corpus suitable for text-level study when the exact public-domain edition and scan provenance are retained."
+      "text": "A historical Spiritualist corpus suitable for text-level study when the exact public-domain edition and scan provenance are retained.",
+      "edition": "Memorial edition · London: London Spiritualist Alliance, 1898",
+      "reference_code": "HathiTrust volume uc1.a0001080951 · catalogue record 007668245 · OCLC 1862911",
+      "related_locators": [
+        {
+          "title": "HathiTrust catalogue record",
+          "href": "https://catalog.hathitrust.org/Record/007668245"
+        }
+      ]
     },
     {
       "title": "The Mahatma Letters",
@@ -133,8 +151,10 @@
       "access": "PUBLIC FINDING AID · ARCHIVAL ACCESS",
       "rights": "METADATA-ONLY",
       "topics": "Ouija communication · poetry · fiction · spirit authorship",
-      "href": "https://aspace.wustl.edu/repositories/6/resources/789",
-      "text": "The finding aid supplies collection-level custody and chronology for the alleged Patience Worth communications without deciding their authorship."
+      "href": "https://aspace.library.washu.edu/repositories/6/resources/789",
+      "text": "The finding aid supplies collection-level custody and chronology for the alleged Patience Worth communications without deciding their authorship.",
+      "reference_code": "MS-VMF-vmf196",
+      "original_href": "https://aspace.wustl.edu/repositories/6/resources/789"
     },
     {
       "title": "Patience Worth · Missouri Historical Society",
@@ -188,25 +208,33 @@
       "rights": "METADATA-ONLY",
       "topics": "Trance mediumship · sittings · scripts · psychical research",
       "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/632814",
-      "text": "Cambridge University Library preserves the Society for Psychical Research file. Catalogue metadata was discoverable on 14 September 2026; automated retrieval returned 403, so access remains limited rather than classified as broken."
+      "text": "Cambridge University Library preserves the Society for Psychical Research file. Catalogue metadata was discoverable on 14 September 2026; automated retrieval returned 403, so access remains limited rather than classified as broken.",
+      "reference_code": "GBR/0012/MS SPR/46",
+      "access_note": "Catalogue metadata verified in a browser on 8 December 2026. Direct GET returned HTTP 403. Reading-room access is subject to restrictions. The fragile originals in one SPR/46/95 box are withheld. A separate reader box includes correspondence and photocopies."
     },
     {
       "title": "Gladys Osborne Leonard · Cambridge SPR archive",
-      "period": "Medium file · from 1919",
+      "period": "Medium file · 19 September 1919–17 March 1968",
       "access": "PUBLIC CATALOGUE · READING-ROOM ACCESS",
       "rights": "METADATA-ONLY",
       "topics": "Trance sittings · survival claims · psychical research · controls",
-      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2097118",
-      "text": "Use the institutional file identifier and collection hierarchy as provenance. Catalogue metadata was indexed publicly, while automated page retrieval was access-limited on 14 September 2026."
+      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2097027",
+      "text": "Use the institutional file identifier and collection hierarchy as provenance. Catalogue metadata was indexed publicly, while automated page retrieval was access-limited on 14 September 2026.",
+      "reference_code": "GBR/0012/MS SPR/Mediums/Leonard",
+      "access_note": "Catalogue metadata is publicly visible. Cambridge requires a sensitivity review before the file can be made publicly accessible.",
+      "locator_note": "The original URL identifies P.J. Richardson. The corrected Leonard record was verified in a browser on 8 December 2026.",
+      "original_href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2097118"
     },
     {
       "title": "Geraldine Cummins · Cambridge SPR archive",
-      "period": "Medium files · 1926–1970",
+      "period": "Linked medium file 2 · 7 August 1957–19 December 1970",
       "access": "PUBLIC CATALOGUE · READING-ROOM ACCESS",
       "rights": "METADATA-ONLY",
       "topics": "Automatic writing · scripts · correspondence · psychical research",
       "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2096876",
-      "text": "The Cambridge catalogue documents Cummins material within the SPR archive. Preserve file dates and custody without treating alleged communicators as authenticated sources; automated retrieval returned 403 on 14 September 2026."
+      "text": "The Cambridge catalogue documents Cummins material within the SPR archive. Preserve file dates and custody without treating alleged communicators as authenticated sources; automated retrieval returned 403 on 14 September 2026.",
+      "reference_code": "GBR/0012/MS SPR/Mediums/Cummins - File 2",
+      "access_note": "File 2 metadata verified in a browser on 8 December 2026. Direct GET returned HTTP 403. Cambridge requires a sensitivity review before the file can be made publicly accessible."
     },
     {
       "title": "Chico Xavier Memorial · Uberaba",
@@ -214,8 +242,11 @@
       "access": "PUBLIC MUSEUM RECORD",
       "rights": "METADATA-ONLY",
       "topics": "Psychography · Brazilian Spiritism · publications · reception history",
-      "href": "https://www.uberaba.mg.gov.br/",
-      "text": "The municipal record documents a museum created by local law and administered through Uberaba's cultural institutions. It establishes custody and public context, not the truth of attributed spirit authorship."
+      "href": "https://cadastro.museus.gov.br/museus/memorial-chico-xavier/",
+      "text": "The municipal record documents a museum created by local law and administered through Uberaba's cultural institutions. It establishes custody and public context, not the truth of attributed spirit authorship.",
+      "reference_code": "Ibram 8.79.94.9392",
+      "locator_note": "Institution-specific museum registration. A public item-level inventory remains unverified.",
+      "original_href": "https://www.uberaba.mg.gov.br/"
     },
     {
       "title": "Eileen J. Garrett Collection · UMBC",
@@ -224,7 +255,13 @@
       "rights": "METADATA + SELECTED IMAGES",
       "topics": "Mediumship · parapsychology · spiritualism · research history",
       "href": "https://library.umbc.edu/garrett/",
-      "text": "UMBC documents more than 12,000 books, over 100 periodicals and unique artefacts assembled by the Parapsychology Foundation. Collection custody and Garrett's institutional role are documented without authenticating psychic claims."
+      "text": "UMBC documents more than 12,000 books, over 100 periodicals and unique artefacts assembled by the Parapsychology Foundation. Collection custody and Garrett's institutional role are documented without authenticating psychic claims.",
+      "related_locators": [
+        {
+          "title": "Collection finding aid (coll331)",
+          "href": "https://library.umbc.edu/specialcollections/finding-aids/coll331/"
+        }
+      ]
     },
     {
       "title": "Hamilton Family fonds · Manitoba",
@@ -293,18 +330,38 @@
       "themes": "Seth · identity · probable realities · reincarnation",
       "rights": "Public finding aid · repository conditions",
       "status": "Archive metadata; claimed channelled material",
-      "href": "https://archives.yale.edu/repositories/12/resources/4482"
+      "href": "https://archives.yale.edu/repositories/12/resources/4482",
+      "reference_code": "MS 1090",
+      "access_note": "Open for research. Original audiovisual materials and masters require use copies. Commercial audiovisual copies cannot be made for use outside the repository.",
+      "related_locators": [
+        {
+          "title": "Yale finding aid PDF",
+          "href": "https://ead-pdfs-new.library.yale.edu/4482.pdf"
+        }
+      ]
     },
     {
       "id": "CR-003",
-      "title": "Dillman and Watkins related papers",
+      "title": "Mary Dillman Papers",
       "custodian": "Yale University Library",
       "date": "20th–21st-century research papers",
       "medium": "Research files · correspondence · reception history",
       "themes": "Seth research · witnesses · interpretation · community",
       "rights": "Public finding aid · repository conditions",
       "status": "Contextual archive; not independent confirmation",
-      "href": "https://archives.yale.edu/repositories/12/resources/11952"
+      "href": "https://archives.yale.edu/repositories/12/resources/11952",
+      "reference_code": "MS 2119",
+      "access_note": "Open for research. Consult access copies of computer files.",
+      "related_locators": [
+        {
+          "title": "Mary Dillman Papers finding aid PDF",
+          "href": "https://ead-pdfs-new.library.yale.edu/11952.pdf"
+        },
+        {
+          "title": "Susan M. Watkins Papers (MS 2120) finding aid PDF",
+          "href": "https://ead-pdfs.library.yale.edu/11951.pdf"
+        }
+      ]
     },
     {
       "id": "CR-004",
@@ -315,7 +372,8 @@
       "themes": "Unity · spiritual evolution · service · reincarnation · densities",
       "rights": "Official online edition · licence review",
       "status": "Claimed trance communication; provenance documented",
-      "href": "https://www.llresearch.org/channeling/ra-contact/intro"
+      "href": "https://www.llresearch.org/channeling/ra-contact/intro",
+      "locator_note": "Official series introduction for the 106 sessions."
     },
     {
       "id": "CR-005",
@@ -326,29 +384,49 @@
       "themes": "Transcript omissions · corrections · editorial history",
       "rights": "Public documentation · licence review",
       "status": "Textual provenance record",
-      "href": "https://www.llresearch.org/channeling/ra-contact/versions"
+      "href": "https://www.llresearch.org/channeling/ra-contact/versions",
+      "locator_note": "Official version notes document the print and Relistened versions."
     },
     {
       "id": "CR-006",
       "title": "The Ra Contact · Session 81",
       "custodian": "L/L Research",
-      "date": "Session 81 · 1982",
+      "date": "22 March 1982",
       "medium": "Audio-derived question-and-answer transcript",
       "themes": "Death and rebirth · time/space · unity · uncertainty",
       "rights": "Official public transcript · licence review",
       "status": "Individual claimed-communication record",
-      "href": "https://www.llresearch.org/channeling/ra-contact/81"
+      "href": "https://www.llresearch.org/channeling/ra-contact/81",
+      "reference_code": "Session 81"
     },
     {
       "id": "CR-007",
       "title": "Spirit Teachings",
       "custodian": "HathiTrust scan",
-      "date": "1883 edition",
+      "date": "1898 Memorial edition",
       "medium": "Published automatic-writing account",
       "themes": "Survival · spirit identity · ethics · religious interpretation",
       "rights": "Digitised historical edition · edition check",
       "status": "Historical primary text; authorship claims unresolved",
-      "href": "https://babel.hathitrust.org/cgi/ssd?id=uc1.a0001080951&seq=1"
+      "href": "https://babel.hathitrust.org/cgi/ssd?id=uc1.a0001080951&seq=1",
+      "edition": "Memorial edition · London: London Spiritualist Alliance, 1898",
+      "reference_code": "HathiTrust volume uc1.a0001080951 · catalogue record 007668245 · OCLC 1862911",
+      "locator_note": "HathiTrust’s Bibliographic API matches this exact volume ID to MARC 250 (Memorial edition), MARC 260 (1898 imprint) and the volume-specific MARC 974 entry. Contributed by the University of California and digitised by Google.",
+      "access_note": "HathiTrust lists this volume as public domain (pd) and Full view in its US access metadata. HathiTrust’s policy permits reading without signing in and single-page downloads for Google-digitised Full View volumes. Full-volume download through HathiTrust requires eligible member-library sign-in. Direct automated retrieval of the original viewer URL encountered a security challenge.",
+      "related_locators": [
+        {
+          "title": "HathiTrust catalogue record",
+          "href": "https://catalog.hathitrust.org/Record/007668245"
+        },
+        {
+          "title": "HathiTrust volume-specific bibliographic metadata",
+          "href": "https://catalog.hathitrust.org/api/volumes/full/htid/uc1.a0001080951.json"
+        },
+        {
+          "title": "HathiTrust reading and download conditions",
+          "href": "https://hathitrust.atlassian.net/wiki/spaces/GS/pages/2387247137/What+You+Can+Download+from+the+Collection"
+        }
+      ]
     },
     {
       "id": "CR-008",
@@ -359,18 +437,31 @@
       "themes": "Karma · rebirth · adepts · liberation · theosophy",
       "rights": "Online edition · edition and rights check",
       "status": "Contested authorship; historical esoteric material",
-      "href": "https://www.theosociety.org/pasadena/mahatma/ml-con.htm"
+      "href": "https://www.theosociety.org/pasadena/mahatma/ml-con.htm",
+      "edition": "Theosophical University Press Second & Revised HTML edition, ISBN 978-1-55700-248-8, based on A. Trevor Barker’s 1926 second edition.",
+      "related_locators": [
+        {
+          "title": "Publisher’s edition notes",
+          "href": "https://www.theosociety.org/pasadena/mahatma/ml-hp.htm"
+        }
+      ]
     },
     {
       "id": "CR-009",
       "title": "A Course in Miracles · historical archive",
       "custodian": "Foundation for Inner Peace",
-      "date": "Inner-dictation notes from 1965–1972 · first edition 1976",
+      "date": "Inner-dictation notes 1965–1972 · Criswell photo-offset edition 1975 · first printing June 1976",
       "medium": "Historical notes · editorial records · published editions",
       "themes": "Inner dictation · forgiveness · perception · spiritual transformation",
       "rights": "Public archive metadata and selected material · rights retained",
       "status": "Claimed inner dictation; version history documented",
-      "href": "https://acim.org/archives/"
+      "href": "https://acim.org/archives/",
+      "related_locators": [
+        {
+          "title": "Foundation for Inner Peace publication chronology",
+          "href": "https://acim.org/about-acim/acim-scribing/significant-historical-dates-of-helen-and-bill/"
+        }
+      ]
     },
     {
       "id": "CR-010",
@@ -392,7 +483,10 @@
       "themes": "Ouija communication · spirit authorship · poetry · fiction",
       "rights": "Public finding aid · repository conditions",
       "status": "Archive metadata; alleged spirit communication",
-      "href": "https://aspace.wustl.edu/repositories/6/resources/789"
+      "href": "https://aspace.library.washu.edu/repositories/6/resources/789",
+      "reference_code": "MS-VMF-vmf196",
+      "locator_note": "The former host redirects to the current WashU finding aid. The finding aid is publicly indexed. Direct clients encountered security verification.",
+      "original_href": "https://aspace.wustl.edu/repositories/6/resources/789"
     },
     {
       "id": "CR-012",
@@ -403,18 +497,21 @@
       "themes": "Session chronology · witnesses · literary production · reception",
       "rights": "Public finding aid · repository conditions",
       "status": "Primary archival corpus; authorship claim unresolved",
-      "href": "https://mohistory.mobiusconsortium.org/repositories/2/resources/186"
+      "href": "https://mohistory.mobiusconsortium.org/repositories/2/resources/186",
+      "reference_code": "A0351 · Patience Worth Typescripts Series",
+      "access_note": "Open for research. Selected items are digitised. The archives handle publication, quotation and reproduction enquiries."
     },
     {
       "id": "CR-013",
-      "title": "Eileen Caddy · Findhorn archive",
+      "title": "Eileen Caddy · Learn to be Still",
       "custodian": "Findhorn Foundation",
       "date": "Archival recordings · 20th–21st century releases",
       "medium": "First-person audio and video excerpts",
       "themes": "Inner guidance · dreams · contemplation · community",
       "rights": "Official public clips · rights retained",
       "status": "First-person testimony; claimed inner voice",
-      "href": "https://www.findhorn.org/blog/from-the-archives-eileen-caddy-learn-to-be-still"
+      "href": "https://www.findhorn.org/blog/from-the-archives-eileen-caddy-learn-to-be-still",
+      "locator_note": "Individual archive feature from the Findhorn Foundation."
     },
     {
       "id": "CR-014",
@@ -429,14 +526,21 @@
     },
     {
       "id": "CR-015",
-      "title": "Conversations with God · official bibliography",
+      "title": "Conversations with God · author’s book catalogue",
       "custodian": "Neale Donald Walsch",
       "date": "Published dialogue series · 1995–present catalogue",
       "medium": "Book-level bibliography and publisher descriptions",
       "themes": "Inner dialogue · divinity · continuity · spiritual ethics",
       "rights": "Public bibliographic metadata · copyrighted works",
       "status": "Claimed internal dialogue; publication metadata",
-      "href": "https://www.nealedonaldwalsch.com/Store/Books"
+      "href": "https://www.nealedonaldwalsch.com/Store/Books",
+      "locator_note": "The author’s general books and e-books storefront is a discovery link. The companion entry identifies Book 1, Hampton Roads, 1995.",
+      "related_locators": [
+        {
+          "title": "Conversations with God: An Uncommon Dialogue, Book 1 (1995)",
+          "href": "https://books.google.com/books/about/Conversations_with_God.html?id=XndvSgAACAAJ"
+        }
+      ]
     },
     {
       "id": "CR-016",
@@ -458,40 +562,69 @@
       "themes": "Trance mediumship · survival claims · psychical research",
       "rights": "Public catalogue metadata · reading-room conditions",
       "status": "Institutional archive metadata; automated retrieval access-limited 14 Sep 2026",
-      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/632814"
+      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/632814",
+      "reference_code": "GBR/0012/MS SPR/46",
+      "access_note": "Catalogue metadata verified in a browser on 8 December 2026. Direct GET returned HTTP 403. Reading-room access is subject to restrictions. The fragile originals in one SPR/46/95 box are withheld. A separate reader box includes correspondence and photocopies."
     },
     {
       "id": "CR-018",
       "title": "Gladys Osborne Leonard · medium file",
       "custodian": "Cambridge University Library · Society for Psychical Research archive",
-      "date": "From 19 September 1919",
+      "date": "19 September 1919–17 March 1968",
       "medium": "Medium file · sitting documentation · archival catalogue",
       "themes": "Trance sittings · survival claims · witnesses · controls",
       "rights": "Public catalogue metadata · reading-room conditions",
       "status": "Institutional archive metadata; automated retrieval access-limited 14 Sep 2026",
-      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2097118"
+      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2097027",
+      "reference_code": "GBR/0012/MS SPR/Mediums/Leonard",
+      "locator_note": "The original URL identifies P.J. Richardson. The corrected Leonard record was verified in a browser on 8 December 2026.",
+      "access_note": "Catalogue metadata is publicly visible. Cambridge requires a sensitivity review before the file can be made publicly accessible.",
+      "related_locators": [
+        {
+          "title": "Broader Gladys Leonard research series (GBR/0012/MS SPR/34)",
+          "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/631592"
+        }
+      ],
+      "original_href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2097118"
     },
     {
       "id": "CR-019",
-      "title": "Geraldine Cummins · medium files",
+      "title": "Geraldine Cummins · medium file 2",
       "custodian": "Cambridge University Library · Society for Psychical Research archive",
-      "date": "1926–1970",
-      "medium": "Automatic-writing scripts · correspondence · archival catalogue",
+      "date": "7 August 1957–19 December 1970",
+      "medium": "Medium file · archival catalogue",
       "themes": "Automatic writing · spirit authorship · psychical research",
       "rights": "Public catalogue metadata · reading-room conditions",
       "status": "Institutional archive metadata; automated retrieval access-limited 14 Sep 2026",
-      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2096876"
+      "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2096876",
+      "reference_code": "GBR/0012/MS SPR/Mediums/Cummins - File 2",
+      "access_note": "File 2 metadata verified in a browser on 8 December 2026. Direct GET returned HTTP 403. Cambridge requires a sensitivity review before the file can be made publicly accessible.",
+      "related_locators": [
+        {
+          "title": "Society for Psychical Research archive · Medium Files series",
+          "href": "https://archivesearch.lib.cam.ac.uk/repositories/2/archival_objects/2096781"
+        }
+      ]
     },
     {
       "id": "CR-020",
       "title": "Chico Xavier Memorial · municipal record",
-      "custodian": "Municipality of Uberaba · Fundação Cultural",
-      "date": "Created by municipal law 12,448/2016 · public from 2016",
+      "custodian": "Municipality of Uberaba · Fundação Cultural de Uberaba",
+      "date": "Lei Municipal 12.448/2016 · opened 23 September 2016",
       "medium": "Museum collection · publications · documentation centre",
       "themes": "Psychography · Brazilian Spiritism · publications · reception history",
       "rights": "Public institutional metadata · collection rights vary",
       "status": "Municipal custody record; attributed authorship unresolved",
-      "href": "https://www.uberaba.mg.gov.br/"
+      "href": "https://cadastro.museus.gov.br/museus/memorial-chico-xavier/",
+      "reference_code": "Ibram 8.79.94.9392",
+      "locator_note": "Institution-specific museum registration. A public item-level inventory remains unverified.",
+      "related_locators": [
+        {
+          "title": "Ibram visitor information",
+          "href": "https://visite.museus.gov.br/instituicoes/memorial-chico-xavier/"
+        }
+      ],
+      "original_href": "https://www.uberaba.mg.gov.br/"
     },
     {
       "id": "CR-021",
@@ -502,7 +635,16 @@
       "themes": "Mediumship · parapsychology · spiritualism · research history",
       "rights": "Public metadata and selected images · repository conditions",
       "status": "Institutional collection; claims and research outcomes require item-level review",
-      "href": "https://library.umbc.edu/garrett/"
+      "href": "https://library.umbc.edu/specialcollections/finding-aids/coll331/",
+      "reference_code": "coll331 · accessions MSS2022-08, MSS2022-11, MSS2024-12",
+      "access_note": "Open for research. The finding aid requires permission for reproduction and notes ongoing processing.",
+      "related_locators": [
+        {
+          "title": "Garrett Collection digital exhibition",
+          "href": "https://library.umbc.edu/garrett/"
+        }
+      ],
+      "original_href": "https://library.umbc.edu/garrett/"
     },
     {
       "id": "CR-022",
@@ -513,7 +655,15 @@
       "themes": "Trance · survival claims · controls · witnesses · textual transmission",
       "rights": "Public finding aid and digital collection · repository conditions",
       "status": "Primary archival documentation; reported phenomena unresolved",
-      "href": "https://archives.lib.umanitoba.ca/collections/complete_holdings/ead/html/Hamilton.shtml"
+      "href": "https://archives.lib.umanitoba.ca/collections/complete_holdings/ead/html/Hamilton.shtml",
+      "reference_code": "MSS 14 · PC 12 · TC 70",
+      "locator_note": "The fonds finding aid’s scope note describes experimentation records from 1918 to 1945. Its Psychic Experimentation series spans 1921–1985, predominantly 1921–1945.",
+      "related_locators": [
+        {
+          "title": "Hamilton Family fonds finding aid PDF",
+          "href": "https://main.lib.umanitoba.ca/downloads/hamilton-family-fonds.pdf"
+        }
+      ]
     },
     {
       "id": "CR-023",
@@ -535,7 +685,15 @@
       "themes": "Silver Birch · trance mediumship · publishing · reception history",
       "rights": "Open repository record · thesis terms apply",
       "status": "Contextual scholarship; not primary transmission or independent confirmation",
-      "href": "https://uwspace.uwaterloo.ca/items/c41ba8ab-05d8-42ee-8d14-037c18abbb68"
+      "href": "https://uwspace.uwaterloo.ca/items/c41ba8ab-05d8-42ee-8d14-037c18abbb68",
+      "reference_code": "Handle 10012/20497",
+      "locator_note": "Nicholas Richbell’s doctoral dissertation is dated 25 April 2024.",
+      "related_locators": [
+        {
+          "title": "UWSpace persistent handle",
+          "href": "https://hdl.handle.net/10012/20497"
+        }
+      ]
     },
     {
       "id": "CR-025",
@@ -546,7 +704,14 @@
       "themes": "Spirit teachings · multiple mediums · doctrine · publication history",
       "rights": "Rights-free digitised edition",
       "status": "Primary published text; alleged spirit sources unresolved",
-      "href": "https://catalogue.bnf.fr/ark:/12148/cb300109618"
+      "href": "https://catalogue.bnf.fr/ark:/12148/cb300109618",
+      "reference_code": "Catalogue ARK ark:/12148/cb300109618",
+      "related_locators": [
+        {
+          "title": "Gallica scan linked by the BnF catalogue (scan ARK bpt6k322464f)",
+          "href": "https://gallica.bnf.fr/ark:/12148/bpt6k322464f"
+        }
+      ]
     },
     {
       "id": "CR-026",
@@ -559,5 +724,10 @@
       "status": "Artist-attributed spirit-guide record; external authorship unverified",
       "href": "https://www.wmgallery.org.uk/event/madge-gill/"
     }
-  ]
+  ],
+  "locator_audit": {
+    "checked_at": "2026-12-08",
+    "scope": "CR-002 to CR-026",
+    "pending": []
+  }
 }
