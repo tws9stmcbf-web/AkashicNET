@@ -24,8 +24,7 @@
     "status": {
       "enum": [
         "HOLD",
-        "SYNTHETIC_NOT_FOR_PUBLICATION",
-        "HUMAN_CLEARED_METADATA_PREVIEW_NOT_PUBLISHED"
+        "SYNTHETIC_NOT_FOR_PUBLICATION"
       ]
     },
     "promotion_guards": {
@@ -157,7 +156,6 @@
             },
             "state": {
               "enum": [
-                "HUMAN_REVIEWED",
                 "SIMULATED_REVIEW"
               ]
             },
@@ -254,7 +252,6 @@
               },
               "state": {
                 "enum": [
-                  "HUMAN_REVIEWED",
                   "SIMULATED_REVIEW"
                 ]
               },

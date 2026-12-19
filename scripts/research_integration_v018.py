@@ -3,6 +3,8 @@ import argparse
 import copy
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -15,6 +17,12 @@ PERSPECTIVES = ['AWAKEN', 'HIERATIC', 'HOMESENSE', 'ADAPT', 'REGENERATE',
                 'TRANSCEND', '#METAD', 'ACTC', 'CUT Past', 'CUT Present', 'CUT Future', 'UMASC']
 CATEGORIES = {'access', 'cultural_authority', 'privacy', 'provenance', 'rights'}
 GUARDS = dict.fromkeys(['truth', 'evidence', 'rights', 'identity', 'edge_acceptance'], False)
+# Fixed, reviewed, invented fixture projections only. Hashes include the final newline.
+# Never derive an allowlist from caller-provided fixture labels or files.
+SYNTHETIC_EXPORT_DIGESTS = frozenset({
+    '3887a961cc6ff9584ef7332137b1d68a040ed0e77691e8393cc44a4359fdf46c',
+    '583083bbb993ba944d0cff84a3f2570b75e0a6a4c24ea601599cde9cbd83bd9f',
+})
 
 
 def canonical(value):
@@ -279,8 +287,9 @@ def validate(document):
         require(review['supersedes'] == previous and review['recorded_at'] >= date, 'broken review correction chain')
         require(set(review['source_bindings']) == ids, 'review source referential integrity')
         require(set(review['perspectives']) == set(PERSPECTIVES), 'twelve perspective dispositions required')
-        if review['state'] == 'HUMAN_REVIEWED':
-            require(review['reviewer'] and document['fixture_kind'] == 'REAL_PRIVATE_INPUT', 'human identity required')
+        # A caller-supplied identity/state is not an authenticated attestation.
+        # This bounded pilot has no authorisation issuer, key store or public-clearance route.
+        require(review['state'] != 'HUMAN_REVIEWED', 'human review authorisation unavailable in this pilot')
         if review['state'] == 'SIMULATED_REVIEW':
             require(document['fixture_kind'] == 'SYNTHETIC', 'simulated review is fixture-only')
         unique(review['disclosures'], ['source_id'])
@@ -290,12 +299,24 @@ def validate(document):
     return document
 
 
+def hold_projection():
+    """Exact canonical public HOLD, independent of any caller data."""
+    return dict(contract_version='0.18.0-pilot.1', question_id='BQ001', question_status='UNRESOLVED',
+                status='HOLD', promotion_guards=dict.fromkeys(GUARDS, False), sources=[], review=None,
+                limitations=['Metadata integration is not scientific validation; release approval is separate'])
+
+
 def project(document):
-    """Fresh allowlist only. HOLD reveals no source IDs, counts, text or failure reasons."""
+    """In-memory synthetic test projection; real records can never be cleared here.
+
+    This is not a publication/export API. Only export_projection() gates CLI file output.
+    """
     validate(document)
+    result = hold_projection()
+    if document['fixture_kind'] != 'SYNTHETIC':
+        return validate_projection(result)
     review = document['reviews'][-1]
-    approved_state = ('SIMULATED_REVIEW' if document['fixture_kind'] == 'SYNTHETIC' else 'HUMAN_REVIEWED')
-    permitted = review['state'] == approved_state and review['source_bindings'] == bindings(document)
+    permitted = review['state'] == 'SIMULATED_REVIEW' and review['source_bindings'] == bindings(document)
     for source in document['sources']:
         o = source['observations'][-1]
         permission = next((d for d in review['disclosures'] if d['source_id'] == source['source_id']), None)
@@ -303,13 +324,9 @@ def project(document):
         permitted = permitted and all(r['status'] == 'cleared_for_scope' for r in o['restrictions'])
         if permission is not None:
             permitted = permitted and permission['observation_sha256'] == digest(o)
-    result = dict(contract_version=document['contract_version'], question_id='BQ001', question_status='UNRESOLVED',
-                  status='HOLD', promotion_guards=dict(GUARDS), sources=[], review=None,
-                  limitations=['Metadata integration is not scientific validation; release approval is separate'])
     if not permitted:
         return validate_projection(result)
-    result.update(status=('SYNTHETIC_NOT_FOR_PUBLICATION' if document['fixture_kind'] == 'SYNTHETIC'
-                          else 'HUMAN_CLEARED_METADATA_PREVIEW_NOT_PUBLISHED'),
+    result.update(status='SYNTHETIC_NOT_FOR_PUBLICATION',
                   input_revision=document['dataset_revision'], input_sha256=document['input_sha256'],
                   review=dict(review_id=review['review_id'], state=review['state'], recorded_at=review['recorded_at'],
                               review_sha256=digest(review)))
@@ -330,6 +347,76 @@ def validate_projection(result):
     return result
 
 
+def validate_export_projection(result):
+    """External-file boundary: only fixed HOLD or the two known synthetic outputs."""
+    validate_projection(result)
+    encoded = canonical(result) + b'\n'
+    if result['status'] == 'HOLD':
+        require(encoded == canonical(hold_projection()) + b'\n', 'noncanonical HOLD projection')
+    else:
+        require(hashlib.sha256(encoded).hexdigest() in SYNTHETIC_EXPORT_DIGESTS,
+                'unapproved synthetic export projection')
+    return encoded
+
+
+def export_projection(document):
+    """Never emit an arbitrary caller-declared synthetic record to a file."""
+    return validate_export_projection(project(document))
+
+
+def strict_json(raw):
+    """Reject ambiguous duplicate keys and non-JSON numeric constants."""
+    def pairs(items):
+        result = {}
+        for k, v in items:
+            require(k not in result, 'duplicate JSON member')
+            result[k] = v
+        return result
+    def no_constant(_):
+        raise ValueError('invalid JSON numeric constant')
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=no_constant)
+
+
+def reject_path_aliases(paths):
+    """Reject both path and existing filesystem identity aliases before any write.
+
+    This is a local tool in trusted directories, not a race-proof filesystem sandbox.
+    """
+    resolved = [p.resolve() for p in paths if p is not None]
+    require(len(resolved) == len(set(resolved)), 'input/private/public paths must differ')
+    identities = []
+    for path in resolved:
+        try:
+            info = path.stat()
+        except FileNotFoundError:
+            continue
+        identities.append((info.st_dev, info.st_ino))
+    require(len(identities) == len(set(identities)), 'existing input/output inode alias')
+    return resolved
+
+
+def verify_output_destination(path):
+    """Check both the symlink-resolved target and entry that will be replaced."""
+    entry = path.parent.resolve() / path.name
+    require(not path.resolve().is_relative_to(ROOT) and not entry.is_relative_to(ROOT),
+            'runtime outputs must stay outside the repository')
+
+
+def atomic_output(path, data):
+    """Create a fresh mode-0600 file; replace the directory entry, never an old inode."""
+    verify_output_destination(path)
+    fd, temporary = tempfile.mkstemp(prefix='.v018-output-', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'wb') as handle:
+            os.fchmod(handle.fileno(), 0o600)
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group(required=True)
@@ -342,28 +429,37 @@ def main():
     parser.add_argument('--public-out', type=Path, required=True)
     args = parser.parse_args()
     # Remove stale approved projection before a failing validation can leave it available.
-    paths = [p.resolve() for p in [args.packet, args.contract, args.previous_contract, args.private_out, args.public_out] if p]
-    require(len(paths) == len(set(paths)), 'input/private/public paths must differ')
-    require(not any(p.is_relative_to(ROOT) for p in paths[-(2 if args.private_out else 1):]),
-            'runtime outputs must stay outside the repository')
+    protected_paths = [args.packet, args.contract, args.previous_contract, args.private_out]
+    for output in (args.private_out, args.public_out):
+        if output is not None:
+            verify_output_destination(output)
+    # Only remove a stale output after first establishing that it is not an alias
+    # of a protected input/private path. Then check all remaining aliases.
+    for path in protected_paths:
+        if path is not None:
+            reject_path_aliases([path, args.public_out])
     args.public_out.unlink(missing_ok=True)
-    document = (adapt(args.packet.read_bytes(), json.loads(LOCK.read_text())) if args.packet
-                else validate(json.loads(args.contract.read_text())))
+    reject_path_aliases(protected_paths + [args.public_out])
+    if args.packet:
+        document = adapt(args.packet.read_bytes(), strict_json(LOCK.read_bytes()))
+    else:
+        document = validate(strict_json(args.contract.read_bytes()))
+        require(document['fixture_kind'] == 'SYNTHETIC', 'real records require exact locked packet import')
     require(bool(args.previous_contract) == bool(args.recorded_on) == bool(args.previous_sha256),
             'previous contract, checksum and recorded date required together')
     if args.previous_contract:
+        require(document['fixture_kind'] == 'SYNTHETIC', 'real packet reconciliation is not authorised')
         previous_bytes = args.previous_contract.read_bytes()
         require(hashlib.sha256(previous_bytes).hexdigest() == args.previous_sha256, 'previous contract checksum mismatch')
-        document = reconcile(json.loads(previous_bytes), document, args.recorded_on)
-    result = project(document)
+        document = reconcile(strict_json(previous_bytes), document, args.recorded_on)
+    encoded = export_projection(document)
+    # Recheck existing identities immediately before output. Atomic replacement never
+    # truncates a pre-existing inode, even if an attacker supplied another hard link.
+    reject_path_aliases([args.packet, args.contract, args.previous_contract, args.private_out, args.public_out])
     if args.private_out:
-        import os
-        fd = os.open(args.private_out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        os.fchmod(fd, 0o600)
-        with os.fdopen(fd, 'w') as handle:
-            handle.write(json.dumps(document, indent=2, ensure_ascii=False, sort_keys=True) + '\n')
-    args.public_out.write_bytes(canonical(result) + b'\n')
-    print(result['status'])
+        atomic_output(args.private_out, (json.dumps(document, indent=2, ensure_ascii=False, sort_keys=True) + '\n').encode())
+    atomic_output(args.public_out, encoded)
+    print(json.loads(encoded)['status'])
 
 
 if __name__ == '__main__':

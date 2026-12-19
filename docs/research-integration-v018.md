@@ -1,5 +1,7 @@
 # v0.18 Research Integration: first bounded adapter
 
+> **Proposed private safeguard hardening (19 December 2026; not merged or published).** The historical pilot notes below describe its earlier local-preview behavior. The proposed hardened implementation refuses every self-declared `HUMAN_REVIEWED` state, keeps real input strictly non-publishing, disables the direct real `--contract` route, and allows only the two frozen synthetic projections or exact HOLD to leave the CLI. This is a reduced-authority pilot, not an authenticated reviewer system. See the latest addendum.
+
 22 October 2026. **DRAFT / REVIEW_REQUIRED. Real BQ001 pilot: HOLD.**
 Tracks #411; does not close it. No release, tag, merge, live Site update or source publication.
 
@@ -244,3 +246,10 @@ real input packet, foundation bytes, historical text hash or real public HOLD ou
 The old GitHub ACTC role description differs from the current manual and remains
 a dated reference; it is not silently substituted for the current specification.
 No full OMNI execution, genuine human appraisal or independent validation follows.
+
+
+## Proposed safeguard hardening — 19 December 2026 (private development only)
+
+The bounded pilot has no trusted review-attestation issuer, reviewer credential store, or external disclosure authority. A caller-supplied `HUMAN_REVIEWED` state and nonempty reviewer string do not authenticate anyone. The private schema retains the historical representation, but the executable validator rejects that review state anywhere in a contract history. A real, validated pending contract always projects the exact historical empty-source HOLD. The CLI accepts real data only through the exact current locked `--packet` route; direct real `--contract` and real revision reconciliation are disabled until a separately governed route exists. Private review work remains pending, not completed by software.
+
+`project()` is an in-memory synthetic testing interface, not an external publication API. `validate_export_projection()` / `export_projection()` are the stricter CLI output boundary and accept only canonical HOLD or the exact SHA-256-pinned contents of the two historical invented fixture projections. Arbitrary caller-labelled synthetic previews may be tested in memory but are rejected for CLI export. The public projection schema no longer admits human-cleared status or human review state. Strict CLI contract JSON parsing rejects duplicate object members and non-JSON numeric constants. Existing input/output inode aliases are rejected; output files are atomically replaced from fresh mode-0600 temporary files rather than truncating linked inodes. The CLI removes a stale public output only after confirming it is not an alias of a protected input/private path. Both the resolved output target and the actual parent-resolved entry must be outside the repository; the atomic write helper checks this again. All existing frozen fixture and real HOLD bytes are preserved. No production attestation, key material, authenticated reviewer, rights clearance, revised corpus, release or change to the original input lock is implied. The local program still assumes its code, lock, runtime, filesystem and output destination are trusted; it is not a security sandbox against arbitrary code execution or filesystem tampering. The future disclosure design requires independent authorisation with exact candidate/input/history/permissions binding and explicit revocation.
